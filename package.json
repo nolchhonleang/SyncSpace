@@ -1,0 +1,54 @@
+{
+  "name": "syncspace",
+  "version": "1.0.0",
+  "private": true,
+  "description": "SyncSpace — Real-time collaborative workspace with Kanban, messaging, Yjs documents, RBAC, and offline sync",
+  "author": "Nol Chhonleang",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/nolchhonleang/SyncSpace.git"
+  },
+  "keywords": [
+    "collaborative-workspace",
+    "realtime",
+    "nestjs",
+    "nextjs",
+    "typescript",
+    "prisma",
+    "postgresql",
+    "redis",
+    "socket-io",
+    "yjs",
+    "tiptap",
+    "kanban",
+    "offline-sync"
+  ],
+  "packageManager": "pnpm@9.15.0",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev": "pnpm run --parallel --filter @syncspace/api --filter @syncspace/web --filter @syncspace/collaboration dev",
+    "dev:api": "pnpm --filter @syncspace/api dev",
+    "dev:web": "pnpm --filter @syncspace/web dev",
+    "dev:collab": "pnpm --filter @syncspace/collaboration dev",
+    "build": "pnpm run -r --filter=./packages/* build && pnpm run -r --filter=./apps/* build",
+    "build:api": "pnpm --filter @syncspace/api build",
+    "build:web": "pnpm --filter @syncspace/web build",
+    "lint": "pnpm run -r lint",
+    "test": "pnpm run -r --filter=./apps/* test",
+    "test:smoke": "powershell -ExecutionPolicy Bypass -File ./infrastructure/scripts/audit-smoke.ps1",
+    "db:generate": "pnpm --filter @syncspace/api prisma:generate",
+    "db:migrate": "pnpm --filter @syncspace/api prisma:migrate",
+    "db:seed": "pnpm --filter @syncspace/api prisma:seed",
+    "db:studio": "pnpm --filter @syncspace/api prisma:studio",
+    "docker:up": "docker compose up -d",
+    "docker:down": "docker compose down",
+    "docker:logs": "docker compose logs -f",
+    "typecheck": "pnpm run -r typecheck"
+  },
+  "devDependencies": {
+    "typescript": "^5.7.3"
+  }
+}

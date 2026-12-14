@@ -1,0 +1,60 @@
+# Dependencies
+node_modules/
+.pnpm-store/
+
+# Builds
+dist/
+build/
+.next/
+out/
+coverage/
+*.tsbuildinfo
+
+# Environment / secrets
+.env
+.env.*
+!.env.example
+**/.env
+**/.env.*
+!**/.env.example
+.env.local
+.env.*.local
+apps/web/.env.local
+apps/api/.env
+*.pem
+*.key
+credentials.json
+
+# IDE
+.idea/
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+pnpm-debug.log*
+
+# Testing
+playwright-report/
+test-results/
+blob-report/
+
+# Uploads / local storage
+uploads/
+.tmp/
+.cache/
+
+# Docker volumes
+data/
+
+# Local agent / IDE capture artifacts
+docs/screenshots/.tmp/

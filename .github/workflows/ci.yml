@@ -1,0 +1,62 @@
+name: CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+
+jobs:
+  build-test:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: syncspace
+          POSTGRES_PASSWORD: syncspace
+          POSTGRES_DB: syncspace
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U syncspace -d syncspace"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+      redis:
+        image: redis:7-alpine
+        ports:
+          - 6379:6379
+        options: >-
+          --health-cmd "redis-cli ping"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+
+    env:
+      DATABASE_URL: postgresql://syncspace:syncspace@localhost:5432/syncspace?schema=public
+      REDIS_URL: redis://localhost:6379
+      JWT_ACCESS_SECRET: ci-access-secret-min-32-characters-long
+      JWT_REFRESH_SECRET: ci-refresh-secret-min-32-characters-long
+      STORAGE_DRIVER: local
+      EMAIL_ENABLED: 'false'
+      CORS_ORIGINS: http://localhost:3000
+      NEXT_PUBLIC_API_URL: http://localhost:4000/api/v1
+      NEXT_PUBLIC_COLLAB_WS_URL: ws://localhost:4001
+
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 9
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install
+      - run: pnpm run -r --filter=./packages/* build
+      - run: pnpm --filter @syncspace/api prisma:generate
+      - run: pnpm --filter @syncspace/api exec prisma migrate deploy
+      - run: pnpm --filter @syncspace/api test
+      - run: pnpm --filter @syncspace/api build
+      - run: pnpm --filter @syncspace/collaboration build
+      - run: pnpm --filter @syncspace/web build
